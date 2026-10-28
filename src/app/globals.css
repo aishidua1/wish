@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+/*
+ * Monochrome foundation (PRD › Visual direction).
+ * Black, white, and neutral grays only. Hierarchy comes from contrast,
+ * type, spacing, and shape — never from color alone.
+ */
+:root {
+  --paper: #ffffff;
+  --paper-2: #f6f6f5; /* subtle surface, e.g. sketch slots and inputs */
+  --line: #e4e4e2; /* hairlines and dividers */
+  --line-strong: #c9c9c6;
+  --muted: #6b6b68; /* secondary text; 5.3:1 on white (WCAG AA) */
+  --ink: #111111;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-muted: var(--muted);
+  --color-ink: var(--ink);
+  --font-sans: var(--font-geist-sans);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
