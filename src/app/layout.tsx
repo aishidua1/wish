@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Geist_Mono, Gloock, Host_Grotesk } from "next/font/google";
+import { Doodles } from "@/components/drawings";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const hostGrotesk = Host_Grotesk({
+  variable: "--font-host-grotesk",
   subsets: ["latin"],
 });
 
@@ -12,21 +13,21 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-// Display face for headings; gives the monochrome UI a personal, editorial feel.
-const display = Instrument_Serif({
+// Display face for headings; gives the soft, minimal UI a personal, editorial feel.
+const display = Gloock({
   variable: "--font-display",
   weight: "400",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: { default: "Wishlist", template: "%s · Wishlist" },
-  description: "One wish list for life. Share it for any occasion.",
-  appleWebApp: { capable: true, title: "Wishlist", statusBarStyle: "default" },
+  title: { default: "wish.", template: "%s · wish." },
+  description: "Create and share your perfect wishlist.",
+  appleWebApp: { capable: true, title: "wish.", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#faf7f2",
   width: "device-width",
   initialScale: 1,
 };
@@ -35,9 +36,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${display.variable} h-full antialiased`}
+      className={`${hostGrotesk.variable} ${geistMono.variable} ${display.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col font-sans">{children}</body>
+      <body className="min-h-full flex flex-col font-sans">
+        <Doodles />
+        {children}
+      </body>
     </html>
   );
 }

@@ -1,33 +1,20 @@
-import type { HintKind, OccasionType, Priority } from "./types";
-
-export const PRIORITIES: { value: Priority; label: string; rank: 1 | 2 | 3 }[] = [
-  { value: "must_have", label: "Must have", rank: 3 },
-  { value: "would_love", label: "Would love", rank: 2 },
-  { value: "nice_to_have", label: "Nice to have", rank: 1 },
-];
-
-export const priorityMeta = (p: Priority) =>
-  PRIORITIES.find((x) => x.value === p)!;
+import type { DrawingName } from "@/components/drawings";
+import type { OccasionType } from "./types";
 
 /**
- * Each occasion type gets its own line drawing (inspo: party hat / cake for
- * birthdays, gift box / ornaments for the holidays, champagne for weddings).
- * `sketch` names the slot; the drawings themselves are not in yet.
+ * Each occasion type gets its own line drawing (cake for birthdays, ornaments
+ * for the holidays, champagne for weddings…) and a soft accent behind the
+ * list header. Drawings live in src/components/drawings.tsx.
  */
-export const OCCASION_TYPES: Record<OccasionType, { label: string; sketch: string }> = {
-  birthday: { label: "Birthday", sketch: "birthday-cake" },
-  holiday: { label: "Holiday", sketch: "holiday-ornaments" },
-  wedding: { label: "Wedding", sketch: "wedding-champagne" },
-  baby: { label: "Baby", sketch: "baby" },
-  graduation: { label: "Graduation", sketch: "graduation" },
-  other: { label: "Other", sketch: "gift-box" },
+export const OCCASION_TYPES: Record<OccasionType, { label: string; drawing: DrawingName; accent: string }> = {
+  birthday: { label: "Birthday", drawing: "birthday-cake", accent: "bg-blush" },
+  holiday: { label: "Holiday", drawing: "holiday-ornaments", accent: "bg-sage" },
+  wedding: { label: "Wedding", drawing: "wedding-champagne", accent: "bg-butter" },
+  graduation: { label: "Graduation", drawing: "graduation", accent: "bg-sky" },
+  baby: { label: "Baby", drawing: "baby", accent: "bg-lilac" },
+  other: { label: "Other", drawing: "gift-box", accent: "bg-clay" },
 };
 
-export const HINT_KINDS: Record<HintKind, string> = {
-  interest: "Interest",
-  size: "Size",
-  brand: "Favorite brand",
-  color: "Favorite color",
-  theme: "Open-ended theme",
-  link: "Inspiration link",
-};
+/** Card tints and shapes for the Pinterest-style grid. Full class names so Tailwind picks them up. */
+export const TINTS = ["bg-blush", "bg-sage", "bg-sky", "bg-butter", "bg-lilac", "bg-clay"] as const;
+export const TILE_RATIOS = ["aspect-[4/5]", "aspect-square", "aspect-[3/4]", "aspect-[5/4]"] as const;
