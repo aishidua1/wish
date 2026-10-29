@@ -1,27 +1,40 @@
 @import "tailwindcss";
 
 /*
- * Monochrome foundation (PRD › Visual direction).
- * Black, white, and neutral grays only. Hierarchy comes from contrast,
- * type, spacing, and shape — never from color alone.
+ * Soft, muted foundation (reframe › Design & Vibe).
+ * Warm cream paper and ink line art, with dusty pastels for occasion headers
+ * and item tiles. Pastels are decoration only; text always sits in ink.
  */
 :root {
-  --paper: #ffffff;
-  --paper-2: #f6f6f5; /* subtle surface, e.g. sketch slots and inputs */
-  --line: #e4e4e2; /* hairlines and dividers */
-  --line-strong: #c9c9c6;
-  --muted: #6b6b68; /* secondary text; 5.3:1 on white (WCAG AA) */
-  --ink: #111111;
+  --paper: #faf7f2;
+  --paper-2: #f2ede5; /* subtle surface, e.g. notes and inputs */
+  --line: #e6dfd4; /* hairlines and dividers */
+  --line-strong: #cfc5b6;
+  --muted: #6e665c; /* secondary text; 5.4:1 on paper (WCAG AA) */
+  --ink: #2a2520;
+
+  --blush: #f1dcd3;
+  --sage: #dde5d3;
+  --sky: #d9e3ea;
+  --butter: #f3e8cc;
+  --lilac: #e5ddec;
+  --clay: #ead8c6;
 }
 
 @theme inline {
+  --color-blush: var(--blush);
+  --color-sage: var(--sage);
+  --color-sky: var(--sky);
+  --color-butter: var(--butter);
+  --color-lilac: var(--lilac);
+  --color-clay: var(--clay);
   --color-paper: var(--paper);
   --color-paper-2: var(--paper-2);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
   --color-muted: var(--muted);
   --color-ink: var(--ink);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-host-grotesk);
   --font-display: var(--font-display);
   --font-mono: var(--font-geist-mono);
 }

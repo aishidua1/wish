@@ -1,7 +1,5 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
-import { priorityMeta } from "@/lib/constants";
-import type { Priority } from "@/lib/types";
 
 type Variant = "primary" | "secondary" | "ghost";
 
@@ -57,59 +55,4 @@ export function Input(props: ComponentProps<"input">) {
 
 export function Textarea(props: ComponentProps<"textarea">) {
   return <textarea rows={3} {...props} className={`${inputClass} py-2.5 ${props.className ?? ""}`} />;
-}
-
-/** Priority shown as text plus filled dots — never color alone. */
-export function PriorityTag({ priority }: { priority: Priority }) {
-  const { label, rank } = priorityMeta(priority);
-  return (
-    <span className="inline-flex items-center gap-1.5 text-xs text-muted">
-      <span aria-hidden className="flex gap-0.5">
-        {[1, 2, 3].map((n) => (
-          <span
-            key={n}
-            className={`size-1.5 rounded-full border border-ink ${n <= rank ? "bg-ink" : ""}`}
-          />
-        ))}
-      </span>
-      {label}
-    </span>
-  );
-}
-
-export function PageHeader({
-  title,
-  eyebrow,
-  action,
-}: {
-  title: string;
-  eyebrow?: string;
-  action?: ReactNode;
-}) {
-  return (
-    <header className="flex items-end justify-between gap-4 pb-6 pt-2">
-      <div>
-        {eyebrow && <p className="text-xs uppercase tracking-widest text-muted">{eyebrow}</p>}
-        <h1 className="font-display text-4xl leading-tight">{title}</h1>
-      </div>
-      {action}
-    </header>
-  );
-}
-
-export function BackLink({ href, label = "Back" }: { href: string; label?: string }) {
-  return (
-    <Link href={href} className="inline-flex min-h-11 items-center gap-1 text-sm text-muted hover:text-ink">
-      <span aria-hidden>←</span> {label}
-    </Link>
-  );
-}
-
-/** Marks an unbuilt piece of a screen. Remove as features land. */
-export function Todo({ children }: { children: ReactNode }) {
-  return (
-    <p className="rounded-lg border border-dashed border-line-strong px-3 py-2 font-mono text-[11px] leading-relaxed text-muted">
-      TODO · {children}
-    </p>
-  );
 }
