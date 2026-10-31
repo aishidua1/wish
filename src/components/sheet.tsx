@@ -1,5 +1,3 @@
-"use client";
-
 import { useEffect, useId, useRef, type ReactNode } from "react";
 
 /** Bottom sheet built on <dialog>, so focus trapping and Esc come for free. Tap the backdrop to close. */

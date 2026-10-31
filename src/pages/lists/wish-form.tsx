@@ -1,5 +1,3 @@
-"use client";
-
 import { Button, Field, Input, Textarea } from "@/components/ui";
 import { newId } from "@/lib/wishlist-store";
 import type { WishItem } from "@/lib/types";

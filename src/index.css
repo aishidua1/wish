@@ -34,9 +34,9 @@
   --color-line-strong: var(--line-strong);
   --color-muted: var(--muted);
   --color-ink: var(--ink);
-  --font-sans: var(--font-host-grotesk);
-  --font-display: var(--font-display);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: "Host Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Gloock", ui-serif, Georgia, serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
 }
 
 body {
