@@ -1,6 +1,6 @@
-import { Editor } from "./editor";
+import { Home } from "./home";
 
-// No accounts: the app opens straight to your list.
-export default function Home() {
-  return <Editor />;
+// No accounts: the app opens straight to your lists.
+export default function Page() {
+  return <Home />;
 }

@@ -7,16 +7,17 @@ npm install
 npm run dev   # http://localhost:3000
 ```
 
-This is a frontend prototype: no accounts and no backend. The list starts from the sample data in `src/lib/sample-data.ts` and is saved in the browser's localStorage (`src/lib/wishlist-store.ts`), so the owner screen and the share page stay in sync on one device. "Reset" at the bottom of the list restores the sample.
+This is a frontend prototype: no accounts and no backend. Lists start from the sample data in `src/lib/sample-data.ts` and are saved in the browser's localStorage (`src/lib/wishlist-store.ts`), so the owner screens and share pages stay in sync on one device. "Reset" on the home page restores the samples.
 
 ## Routes
 
 | Route | Screen | Who |
 | --- | --- | --- |
-| `/` | Your list: name, date, occasion, add/edit wishes, share sheet | owner |
+| `/` | Your lists: one card per list, share, create a new list | owner |
+| `/lists/[id]` | One list: name, date, occasion, add/edit wishes, share, delete | owner |
 | `/l/[slug]` | Share page: browse, shop, mark as purchased. `noindex` | friends |
 
-The share link is a mock: it only resolves the sample slug and shows the list saved in the current browser.
+Share links are mocks: they only resolve lists saved in the current browser.
 
 ## Design
 

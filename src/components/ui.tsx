@@ -1,16 +1,19 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 
-type Variant = "primary" | "secondary" | "ghost";
+type Variant = "primary" | "secondary" | "quiet" | "ghost";
 
+// Hover states are deliberately strong (lift, invert, tint) so it's always clear what's clickable.
 const variants: Record<Variant, string> = {
-  primary: "bg-ink text-paper hover:bg-ink/85",
-  secondary: "border border-ink text-ink hover:bg-paper-2",
-  ghost: "text-ink underline-offset-4 hover:underline",
+  primary: "bg-ink text-paper hover:-translate-y-0.5 hover:bg-ink/90 hover:shadow-lg hover:shadow-ink/25",
+  secondary: "border border-ink text-ink hover:bg-ink hover:text-paper",
+  /** Low-emphasis or destructive actions: muted until hovered. */
+  quiet: "border border-line-strong text-muted hover:border-ink hover:bg-ink hover:text-paper",
+  ghost: "text-ink underline-offset-4 hover:bg-ink/[0.06] hover:underline",
 };
 
 const buttonBase =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-medium transition-colors disabled:opacity-40";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-150 active:translate-y-0 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-40 motion-reduce:transform-none";
 
 export function Button({
   variant = "primary",

@@ -1,5 +1,5 @@
-// Prototype data model. No accounts or backend yet: one list lives in the
-// browser (see wishlist-store.ts) and is shared by a mock link.
+// Prototype data model. No accounts or backend yet: lists live in the
+// browser (see wishlist-store.ts) and are shared by mock links.
 
 export type OccasionType =
   | "birthday"
@@ -20,8 +20,9 @@ export interface WishItem {
 }
 
 export interface Wishlist {
+  id: string;
+  /** Public share link id, separate from `id` so the owner URL isn't the share URL. */
   slug: string;
-  ownerName: string;
   title: string;
   occasion: OccasionType;
   eventDate: string | null;

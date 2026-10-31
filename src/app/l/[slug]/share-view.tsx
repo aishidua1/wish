@@ -1,7 +1,8 @@
 "use client";
 
 import { Drawing } from "@/components/drawings";
-import { ButtonLink } from "@/components/ui";
+import { MissingList, PageSkeleton } from "@/components/skeleton";
+import { Button, ButtonLink } from "@/components/ui";
 import { WishCard } from "@/components/wish-card";
 import { OCCASION_TYPES } from "@/lib/constants";
 import { formatDate } from "@/lib/format";
@@ -9,8 +10,11 @@ import { useWishlist } from "@/lib/wishlist-store";
 
 // What friends see. Marking a gift purchased greys it out for everyone else
 // so no one doubles up; the owner's screen never shows it (keeps the surprise).
-export function ShareView() {
-  const [list, update] = useWishlist();
+export function ShareView({ slug }: { slug: string }) {
+  const [list, update] = useWishlist({ slug });
+  if (list === null) return <PageSkeleton />;
+  if (list === undefined) return <MissingList />;
+
   const occasion = OCCASION_TYPES[list.occasion];
   // Still-available gifts first.
   const items = [...list.items].sort((a, b) => Number(a.purchased) - Number(b.purchased));
@@ -29,7 +33,7 @@ export function ShareView() {
       </header>
 
       <p className="mt-4 rounded-2xl bg-paper-2 p-3 text-sm">
-        Found something? Tap <strong>I&apos;ll get this</strong> so no one doubles up. {list.ownerName} won&apos;t see it.
+        Found something? Tap <strong>I&apos;ll get this</strong> so no one doubles up. They won&apos;t see it.
       </p>
 
       <ul className="mt-6 columns-2 gap-3">
@@ -50,19 +54,15 @@ export function ShareView() {
                   </>
                 ) : (
                   <>
-                    <button
-                      type="button"
-                      onClick={() => setPurchased(item.id, true)}
-                      className="min-h-9 rounded-full bg-ink px-3.5 text-sm font-medium text-paper"
-                    >
+                    <Button className="min-h-9 px-3.5" onClick={() => setPurchased(item.id, true)}>
                       I&apos;ll get this
-                    </button>
+                    </Button>
                     {item.url && (
                       <a
                         href={item.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="min-h-9 content-center text-sm underline underline-offset-4"
+                        className="min-h-9 content-center rounded text-sm underline underline-offset-4 hover:text-muted"
                       >
                         Shop
                       </a>
