@@ -1,5 +1,3 @@
-"use client";
-
 import { Drawing } from "@/components/drawings";
 import { MissingList, PageSkeleton } from "@/components/skeleton";
 import { Button, ButtonLink } from "@/components/ui";
@@ -24,6 +22,9 @@ export function ShareView({ slug }: { slug: string }) {
 
   return (
     <main className="mx-auto w-full max-w-xl flex-1 px-4 pb-16 pt-4">
+      {/* Unlisted: keep share pages out of search. */}
+      <title>A wish list · wish.</title>
+      <meta name="robots" content="noindex, nofollow" />
       <header className={`rounded-3xl ${occasion.accent} p-5`}>
         <Drawing name={occasion.drawing} className="mx-auto h-36 w-auto" />
         <p className="mt-4 text-xs uppercase tracking-widest text-ink/70">

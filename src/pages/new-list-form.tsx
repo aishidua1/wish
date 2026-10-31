@@ -1,5 +1,3 @@
-"use client";
-
 import { useState } from "react";
 import { OccasionPicker } from "@/components/occasion-picker";
 import { Button, Field, Input } from "@/components/ui";

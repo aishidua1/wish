@@ -1,7 +1,4 @@
-"use client";
-
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { Link, useNavigate } from "react-router";
 import { useState } from "react";
 import { DeleteListSheet } from "@/components/delete-list-sheet";
 import { Drawing } from "@/components/drawings";
@@ -20,7 +17,7 @@ type Open = { kind: "add" } | { kind: "edit"; id: string } | { kind: "share" } |
 
 // One list: name it, pick the occasion, add wishes, share.
 export function Editor({ id }: { id: string }) {
-  const router = useRouter();
+  const navigate = useNavigate();
   const [, updateAll] = useWishlists();
   const [list, update] = useWishlist({ id });
   const [open, setOpen] = useState<Open>(null);
@@ -43,8 +40,9 @@ export function Editor({ id }: { id: string }) {
 
   return (
     <main className="mx-auto w-full max-w-xl flex-1 px-4 pb-32 pt-4">
+      <title>{`${list.title || "Untitled list"} · wish.`}</title>
       <header className="flex items-center justify-between">
-        <Link href="/" className="inline-flex min-h-11 items-center gap-1 text-sm text-muted hover:text-ink">
+        <Link to="/" className="inline-flex min-h-11 items-center gap-1 text-sm text-muted hover:text-ink">
           <span aria-hidden>←</span> Lists
         </Link>
         <Button variant="secondary" className="min-h-10 px-4" onClick={() => setOpen({ kind: "share" })}>
@@ -147,7 +145,7 @@ export function Editor({ id }: { id: string }) {
         open={open?.kind === "delete"}
         onClose={close}
         onDelete={() => {
-          router.push("/");
+          navigate("/");
           updateAll((ls) => ls.filter((l) => l.id !== id));
         }}
       />

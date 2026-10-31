@@ -1,5 +1,3 @@
-"use client";
-
 import { OCCASION_TYPES } from "@/lib/constants";
 import type { OccasionType } from "@/lib/types";
 

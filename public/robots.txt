@@ -1,0 +1,4 @@
+# Share links are unlisted; keep them out of search.
+User-agent: *
+Allow: /$
+Disallow: /

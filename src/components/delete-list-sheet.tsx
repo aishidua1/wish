@@ -1,5 +1,3 @@
-"use client";
-
 import type { Wishlist } from "@/lib/types";
 import { Sheet } from "./sheet";
 import { Button } from "./ui";

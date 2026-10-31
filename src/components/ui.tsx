@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "react-router";
 import type { ComponentProps, ReactNode } from "react";
 
 type Variant = "primary" | "secondary" | "quiet" | "ghost";
@@ -24,11 +24,12 @@ export function Button({
 }
 
 export function ButtonLink({
+  href,
   variant = "primary",
   className = "",
   ...props
-}: ComponentProps<typeof Link> & { variant?: Variant }) {
-  return <Link className={`${buttonBase} ${variants[variant]} ${className}`} {...props} />;
+}: Omit<ComponentProps<typeof Link>, "to"> & { href: string; variant?: Variant }) {
+  return <Link to={href} className={`${buttonBase} ${variants[variant]} ${className}`} {...props} />;
 }
 
 export function Field({

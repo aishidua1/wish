@@ -1,7 +1,4 @@
-"use client";
-
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { Link, useNavigate } from "react-router";
 import { useState } from "react";
 import { DeleteListSheet } from "@/components/delete-list-sheet";
 import { Drawing } from "@/components/drawings";
@@ -19,7 +16,7 @@ type Open = { kind: "new" } | { kind: "share"; list: Wishlist } | { kind: "delet
 
 // All of your lists, one per occasion. Tap a list to edit it.
 export function Home() {
-  const router = useRouter();
+  const navigate = useNavigate();
   const [lists, update] = useWishlists();
   const [open, setOpen] = useState<Open>(null);
   const close = () => setOpen(null);
@@ -28,6 +25,7 @@ export function Home() {
 
   return (
     <main className="mx-auto w-full max-w-xl flex-1 px-4 pb-32 pt-4">
+      <title>wish.</title>
       <p className="font-display text-3xl">wish.</p>
       <h1 className="mt-6 font-display text-4xl leading-tight">Your lists</h1>
 
@@ -67,7 +65,7 @@ export function Home() {
           <NewListForm
             onCreate={(list) => {
               update((ls) => [list, ...ls]);
-              router.push(`/lists/${list.id}`);
+              navigate(`/lists/${list.id}`);
             }}
           />
         )}
@@ -97,7 +95,7 @@ function ListRow({ list, onShare, onDelete }: { list: Wishlist; onShare: () => v
 
   return (
     <li className="rounded-3xl border border-line bg-paper p-3 transition-shadow hover:shadow-md hover:shadow-ink/10">
-      <Link href={href} className="flex items-center gap-4 rounded-2xl">
+      <Link to={href} className="flex items-center gap-4 rounded-2xl">
         <div className={`${occasion.accent} flex size-20 shrink-0 items-center justify-center rounded-2xl p-1.5`}>
           <Drawing name={occasion.drawing} className="w-full" />
         </div>

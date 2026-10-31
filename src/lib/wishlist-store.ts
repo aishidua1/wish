@@ -1,5 +1,3 @@
-"use client";
-
 import { useCallback, useSyncExternalStore } from "react";
 import { SAMPLE_WISHLISTS } from "./sample-data";
 import type { Wishlist } from "./types";
