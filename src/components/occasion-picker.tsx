@@ -16,12 +16,12 @@ export function OccasionPicker({
     <fieldset className={`min-w-0 ${className}`}>
       <legend className="sr-only">Occasion</legend>
       {/* relative: keeps the visually hidden radios inside the scroller so they can't widen the page. */}
-      <div className="relative -mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
+      <div className="relative -mx-4 -my-1 flex gap-2 overflow-x-auto px-4 py-1">
         {(Object.entries(OCCASION_TYPES) as [OccasionType, (typeof OCCASION_TYPES)[OccasionType]][]).map(
           ([type, o]) => (
             <label
               key={type}
-              className="flex min-h-10 shrink-0 cursor-pointer items-center rounded-full border border-line-strong px-4 text-sm transition-colors hover:border-ink has-checked:border-ink has-checked:bg-ink has-checked:text-paper"
+              className="flex min-h-10 shrink-0 cursor-pointer items-center rounded-full border border-line-strong px-4 text-sm transition-colors hover:border-ink has-checked:border-ink has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink"
             >
               <input
                 type="radio"

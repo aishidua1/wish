@@ -15,6 +15,8 @@ export const OCCASION_TYPES: Record<OccasionType, { label: string; drawing: Draw
   other: { label: "Other", drawing: "gift-box", accent: "bg-clay" },
 };
 
-/** Card tints and shapes for the Pinterest-style grid. Full class names so Tailwind picks them up. */
+/** Currencies a list can use. Changing it relabels prices; it doesn't convert them. */
+export const CURRENCIES = ["USD", "EUR", "GBP", "CAD", "AUD", "INR", "JPY"] as const;
+
+/** Tints behind wishes without a photo. Full class names so Tailwind picks them up. */
 export const TINTS = ["bg-blush", "bg-sage", "bg-sky", "bg-butter", "bg-lilac", "bg-clay"] as const;
-export const TILE_RATIOS = ["aspect-[4/5]", "aspect-square", "aspect-[3/4]", "aspect-[5/4]"] as const;

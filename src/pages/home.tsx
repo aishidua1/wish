@@ -1,18 +1,18 @@
 import { Link, useNavigate } from "react-router";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { DeleteListSheet } from "@/components/delete-list-sheet";
 import { Drawing } from "@/components/drawings";
 import { ShareSheetBody } from "@/components/share-sheet";
 import { Sheet } from "@/components/sheet";
 import { PageSkeleton } from "@/components/skeleton";
-import { Button, ButtonLink } from "@/components/ui";
+import { Button } from "@/components/ui";
 import { OCCASION_TYPES } from "@/lib/constants";
-import { formatDate } from "@/lib/format";
+import { formatDate, listTitle } from "@/lib/format";
 import type { Wishlist } from "@/lib/types";
 import { resetWishlists, useWishlists } from "@/lib/wishlist-store";
 import { NewListForm } from "./new-list-form";
 
-type Open = { kind: "new" } | { kind: "share"; list: Wishlist } | { kind: "delete"; list: Wishlist } | null;
+type Open = { kind: "new" } | { kind: "reset" } | { kind: "share"; list: Wishlist } | { kind: "delete"; list: Wishlist } | null;
 
 // All of your lists, one per occasion. Tap a list to edit it.
 export function Home() {
@@ -49,7 +49,7 @@ export function Home() {
 
       <p className="mt-10 text-center text-xs text-muted">
         Prototype with sample data, saved in this browser.{" "}
-        <button type="button" onClick={resetWishlists} className="underline underline-offset-4">
+        <button type="button" onClick={() => setOpen({ kind: "reset" })} className="min-h-11 px-2 underline underline-offset-4">
           Reset
         </button>
       </p>
@@ -60,7 +60,7 @@ export function Home() {
         </Button>
       </div>
 
-      <Sheet open={open?.kind === "new"} onClose={close} title="New list">
+      <Sheet open={open?.kind === "new"} onClose={close} title="New list" guardUnsaved>
         {open?.kind === "new" && (
           <NewListForm
             onCreate={(list) => {
@@ -72,7 +72,27 @@ export function Home() {
       </Sheet>
 
       <Sheet open={open?.kind === "share"} onClose={close} title="Share your list">
-        {open?.kind === "share" && <ShareSheetBody slug={open.list.slug} title={open.list.title} />}
+        {open?.kind === "share" && <ShareSheetBody slug={open.list.slug} title={listTitle(open.list)} />}
+      </Sheet>
+
+      <Sheet open={open?.kind === "reset"} onClose={close} title="Reset everything?">
+        <p className="mt-2 text-muted">
+          All your lists and wishes in this browser will be replaced with the samples. This can&apos;t be undone.
+        </p>
+        <div className="mt-5 flex gap-2">
+          <Button variant="secondary" className="flex-1" onClick={close}>
+            Keep my lists
+          </Button>
+          <Button
+            className="flex-1"
+            onClick={() => {
+              resetWishlists();
+              close();
+            }}
+          >
+            Reset
+          </Button>
+        </div>
       </Sheet>
 
       <DeleteListSheet
@@ -94,32 +114,56 @@ function ListRow({ list, onShare, onDelete }: { list: Wishlist; onShare: () => v
   const href = `/lists/${list.id}`;
 
   return (
-    <li className="rounded-3xl border border-line bg-paper p-3 transition-shadow hover:shadow-md hover:shadow-ink/10">
-      <Link to={href} className="flex items-center gap-4 rounded-2xl">
-        <div className={`${occasion.accent} flex size-20 shrink-0 items-center justify-center rounded-2xl p-1.5`}>
-          <Drawing name={occasion.drawing} className="w-full" />
-        </div>
-        <div className="min-w-0">
-          <p className="line-clamp-2 font-display text-2xl leading-tight">{list.title || "Untitled list"}</p>
-          <p className="mt-0.5 truncate text-sm text-muted">
-            {[occasion.label, formatDate(list.eventDate)].filter(Boolean).join(" · ")}
-          </p>
-          <p className="text-sm text-muted">
-            {count} {count === 1 ? "wish" : "wishes"}
-          </p>
+    <li className="relative rounded-3xl border border-line bg-paper p-3 transition-shadow hover:shadow-md hover:shadow-ink/10">
+      <Link to={href} className="block rounded-2xl">
+        <div className="flex items-center gap-4">
+          <div className={`${occasion.accent} flex size-20 shrink-0 items-center justify-center rounded-2xl p-1.5`}>
+            <Drawing name={occasion.drawing} className="w-full" />
+          </div>
+          <div className="min-w-0">
+            <p className="line-clamp-2 pr-20 font-display text-2xl leading-tight">{listTitle(list)}</p>
+            <p className="mt-0.5 truncate text-sm text-muted">
+              {[occasion.label, formatDate(list.eventDate)].filter(Boolean).join(" · ")}
+            </p>
+            <p className="text-sm text-muted">
+              {count} {count === 1 ? "wish" : "wishes"}
+            </p>
+          </div>
         </div>
       </Link>
-      <div className="mt-3 grid grid-cols-3 gap-2">
-        <ButtonLink href={href} className="px-3">
-          View
-        </ButtonLink>
-        <Button variant="secondary" className="px-3" onClick={onShare} aria-label={`Share ${list.title}`}>
-          Share
-        </Button>
-        <Button variant="quiet" className="px-3" onClick={onDelete} aria-label={`Delete ${list.title}`}>
-          Delete
-        </Button>
+      <div className="absolute right-2 top-1.5 flex">
+        <IconButton label={`Share ${listTitle(list)}`} onClick={onShare}>
+          <path d="M10 12.5V3M6.5 6 10 2.5 13.5 6M6 9H4.5v8.5h11V9H14" />
+        </IconButton>
+        <IconButton label={`Delete ${listTitle(list)}`} onClick={onDelete}>
+          <path d="M3.5 5.5h13M7.5 5.5v-2h5v2M5 5.5l.8 12h8.4l.8-12M8.3 8.5v6M11.7 8.5v6" />
+        </IconButton>
       </div>
     </li>
+  );
+}
+
+function IconButton({ label, onClick, children }: { label: string; onClick: () => void; children: ReactNode }) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      title={label}
+      onClick={onClick}
+      className="flex size-10 items-center justify-center rounded-full text-muted transition-colors hover:bg-ink/[0.06] hover:text-ink"
+    >
+      <svg
+        aria-hidden
+        viewBox="0 0 20 20"
+        className="size-5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={1.4}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        {children}
+      </svg>
+    </button>
   );
 }

@@ -1,5 +1,7 @@
-import { Route, Routes, useParams } from "react-router";
+import { useLayoutEffect } from "react";
+import { Route, Routes, useLocation, useNavigationType, useParams } from "react-router";
 import { Doodles } from "@/components/drawings";
+import { SaveWarning } from "@/components/save-warning";
 import { Home } from "@/pages/home";
 import { Editor } from "@/pages/lists/editor";
 import { NotFound } from "@/pages/not-found";
@@ -10,6 +12,8 @@ export function App() {
   return (
     <>
       <Doodles />
+      <ScrollToTop />
+      <SaveWarning />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/lists/:id" element={<ListRoute />} />
@@ -18,6 +22,16 @@ export function App() {
       </Routes>
     </>
   );
+}
+
+/** Start new pages at the top. Back and forward keep the browser's own scroll position. */
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  const type = useNavigationType();
+  useLayoutEffect(() => {
+    if (type !== "POP") window.scrollTo(0, 0);
+  }, [pathname, type]);
+  return null;
 }
 
 function ListRoute() {

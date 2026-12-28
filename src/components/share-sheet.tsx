@@ -6,6 +6,8 @@ import { Button, ButtonLink, inputClass } from "@/components/ui";
 // public URL until there's a backend.
 export function ShareSheetBody({ slug, title }: { slug: string; title: string }) {
   const path = `/l/${slug}`;
+  // Preview hides purchases, so checking your own list doesn't spoil the surprise.
+  const previewPath = `${path}?preview=1`;
   const url = typeof window === "undefined" ? path : `${window.location.origin}${path}`;
   const field = useRef<HTMLInputElement>(null);
   const [status, setStatus] = useState<string | null>(null);
@@ -53,7 +55,7 @@ export function ShareSheetBody({ slug, title }: { slug: string; title: string })
           </Button>
         )}
       </div>
-      <ButtonLink href={path} variant="ghost" className="mt-2 w-full">
+      <ButtonLink href={previewPath} variant="ghost" className="mt-2 w-full">
         Preview as a friend
       </ButtonLink>
       <p className="mt-4 text-center text-xs text-muted">Prototype: the link opens the list saved on this device.</p>
