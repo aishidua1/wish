@@ -23,3 +23,18 @@ export function hostname(url: string | null) {
     return null;
   }
 }
+
+/** Lists can be left without a name while editing; friends should still see a heading. */
+export const listTitle = (list: { title: string }) => list.title.trim() || "Untitled list";
+
+/** Accepts links with or without https:// and returns a full web link, or null if it isn't one. */
+export function normalizeUrl(text: string | null) {
+  const trimmed = text?.trim();
+  if (!trimmed) return null;
+  try {
+    const url = new URL(/^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`);
+    return url.hostname.includes(".") && !url.username ? url.href : null;
+  } catch {
+    return null;
+  }
+}

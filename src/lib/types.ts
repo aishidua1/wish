@@ -15,6 +15,8 @@ export interface WishItem {
   url: string | null;
   price: number | null;
   note: string | null;
+  /** Small picture: a data URL from the owner's photo, or a bundled sample. */
+  image: string | null;
   /** Set by a friend on the share page so no one doubles up. */
   purchased: boolean;
 }

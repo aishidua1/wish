@@ -57,6 +57,18 @@ export function Input(props: ComponentProps<"input">) {
   return <input {...props} className={`${inputClass} ${props.className ?? ""}`} />;
 }
 
+export function Select(props: ComponentProps<"select">) {
+  // Own arrow: the browser's sits against the edge and ignores padding.
+  return (
+    <span className="relative block">
+      <select {...props} className={`${inputClass} appearance-none pr-10 ${props.className ?? ""}`} />
+      <svg aria-hidden viewBox="0 0 12 12" className="pointer-events-none absolute right-4 top-1/2 size-3 -translate-y-1/2">
+        <path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" />
+      </svg>
+    </span>
+  );
+}
+
 export function Textarea(props: ComponentProps<"textarea">) {
   return <textarea rows={3} {...props} className={`${inputClass} py-2.5 ${props.className ?? ""}`} />;
 }
